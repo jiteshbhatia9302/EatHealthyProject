@@ -1,0 +1,78 @@
+<html>
+  <head>
+    <title>Order Summary</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="text/javascript" src="script1.js"></script>
+    <style>
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background-color: #28a745;
+        color: white;
+        padding: 15px 30px;
+        font-family: Arial, sans-serif;
+        font-size: 24px;
+        font-weight: bold;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        z-index: 1000;
+      }
+
+      /* Container for positioning */
+      .header-container {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end; /* Aligns logout button to right */
+      }
+
+      /* Center title using absolute positioning */
+      .header-title {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        text-align: center;
+      }
+
+      header img {
+        width: 60px;
+        height: 40px;
+	margin-right: 40px;
+        cursor: pointer;
+        border-radius: 50%;
+        transition: transform 0.2s;
+      }
+
+      header img:hover {
+        transform: scale(1.1);
+      }
+
+      /* Add space below fixed header */
+      main.container {
+        margin-top: 100px;
+        padding: 20px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="header-container">
+        <div class="header-title">HEALTHY DIET RESTAURANT</div>
+        <form action="/logout" method="post" style="margin:0;">
+          <button type="submit" style="background:none;border:none;padding:0;">
+            <img src="logout.png" alt="Logout" title="Logout">
+          </button>
+        </form>
+      </div>
+    </header>
+<main class='container'>
+<h2 align="center" style="float:right">Welcome <%=data.name %></h2><br>
+<table>
+<tr><th><h2 align="center">Order Summary</h2>
+<tr><th><h2 style="color:red">Not enough credits for this order</h2></th></table>
+<div align="center"><br><a href="/showMenu">Place Another Order</a></div>
+</main>
+</body>
+</html>

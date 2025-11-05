@@ -1,0 +1,93 @@
+<html>
+  <head>
+    <title>Food Menu</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="text/javascript" src="script1.js"></script>
+    <style>
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background-color: #28a745;
+        color: white;
+        padding: 15px 30px;
+        font-family: Arial, sans-serif;
+        font-size: 24px;
+        font-weight: bold;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        z-index: 1000;
+      }
+
+      /* Container for positioning */
+      .header-container {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end; /* Aligns logout button to right */
+      }
+
+      /* Center title using absolute positioning */
+      .header-title {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        text-align: center;
+      }
+
+      header img {
+        width: 60px;
+        height: 40px;
+	margin-right: 40px;
+        cursor: pointer;
+        border-radius: 50%;
+        transition: transform 0.2s;
+      }
+
+      header img:hover {
+        transform: scale(1.1);
+      }
+
+      /* Add space below fixed header */
+      main.container {
+        margin-top: 100px;
+        padding: 20px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="header-container">
+        <div class="header-title">HEALTHY DIET RESTAURANT</div>
+        <form action="/logout" method="post" style="margin:0;">
+          <!-- Replace 'logout.png' with your image path -->
+          <button type="submit" style="background:none;border:none;padding:0;">
+            <img src="logout.png" alt="Logout" title="Logout">
+          </button>
+        </form>
+      </div>
+    </header>
+		<main class='container'>
+		<h3 style='float:right'>Welcome <%=data.name %><br> 
+		Credits: <%=data.credits %></h3>
+		<div id='menu'>
+		<form action=/order method=post>
+			<table border=0 style='height:50%'>
+			<tr><th colspan=4><h2 align=center>Menu</h2></th></tr>
+			
+			<%data.itemInfo.forEach(item=> { %>
+			<tr>
+				<td style='padding:0px;'><input type=checkbox name=order value=<%=item.id%> id=c_<%=item.id%> onclick=change(this.value)></td>
+				<td style='padding:0px;'><%=item.name%>(<%=item.type%>)</td>
+				<td style='padding:0px;'>Rs. <%=item.price%></td>
+				<td style='padding:0px;'> <input type=number name=q_<%=item.id%> value=0 disabled id=t_<%=item.id%> required></td>
+			</tr>
+			<% }); %>
+			<tr><th colspan=4 ><input type=submit value=OK></th></tr>
+		</form>
+		</div>
+		</table>
+		</main>
+	</body>
+</html>

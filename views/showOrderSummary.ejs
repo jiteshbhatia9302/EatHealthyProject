@@ -1,0 +1,91 @@
+<html>
+  <head>
+    <title>Order Summary</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="text/javascript" src="script1.js"></script>
+    <style>
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background-color: #28a745;
+        color: white;
+        padding: 15px 30px;
+        font-family: Arial, sans-serif;
+        font-size: 24px;
+        font-weight: bold;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        z-index: 1000;
+      }
+
+      /* Container for positioning */
+      .header-container {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end; /* Aligns logout button to right */
+      }
+
+      /* Center title using absolute positioning */
+      .header-title {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        text-align: center;
+      }
+
+      header img {
+        width: 60px;
+        height: 40px;
+	margin-right: 40px;
+        cursor: pointer;
+        border-radius: 50%;
+        transition: transform 0.2s;
+      }
+
+      header img:hover {
+        transform: scale(1.1);
+      }
+
+      /* Add space below fixed header */
+      main.container {
+        margin-top: 100px;
+        padding: 20px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="header-container">
+        <div class="header-title">HEALTHY DIET RESTAURANT</div>
+        <form action="/logout" method="post" style="margin:0;">
+          <!-- Replace 'logout.png' with your image path -->
+          <button type="submit" style="background:none;border:none;padding:0;">
+            <img src="logout.png" alt="Logout" title="Logout">
+          </button>
+        </form>
+      </div>
+    </header>
+<main class='container'>
+<h3 align="center" style="float:right">Welcome <%=data.name%></h3><br>
+<table border="1" align="center" cellpadding="8">
+<tr><th colspan=5><h2 align="center">Order Summary</h2></th></tr>
+<tr><th>Item</th><th>Type</th><th>Price (Rs.)</th><th>Quantity</th><th>Amount</th></tr>
+<% 
+total=0;
+data.userData.forEach(item=> { 
+		if(item.type=="Healthy") amount=(item.price*item.q)*0.8;
+		else amount=(item.price*item.q);	
+		total+=amount;
+		%>
+                <tr><td><%= item.name %><td style="text-align:center"><%= item.type %><td style="text-align:center"><%= item.price %><td style="text-align:center"><%= item.q %><td style="text-align:center"><%= amount %></tr>
+               <% }); %>
+		<tr><th colspan=4 style="text-align:right;">Total<td style="text-align:center"><%= total %>
+		<tr><th colspan=4 style="text-align:right;">Credits balance<td style="text-align:center"><%= data.credits %>
+</table>
+<div align="center"><br><a href="/showMenu">Place Another Order</a></div>
+</main>
+</body>
+</html>
